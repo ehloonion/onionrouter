@@ -1,4 +1,7 @@
+import os
+
 from onionrouter import config_handlers
+from onionrouter.rerouter import OnionRouter
 
 
 def test_load_yamls_single_file(tmp_path):
@@ -42,3 +45,11 @@ def test_load_yamls_empty_and_comments(tmp_path):
 def test_load_yamls_nonexistent_path():
     mapping = config_handlers.load_yamls("/non/existent/path/12345")
     assert mapping == {}
+
+
+def test_bundled_reference_config_is_a_readable_file():
+    bundled = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        os.pardir, "onionrouter", "configs", "onionrouter.ini")
+    assert os.path.isfile(bundled)
+    assert os.path.isfile(OnionRouter.ref_config)
