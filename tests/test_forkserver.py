@@ -30,7 +30,7 @@ def test_forkserver_worker_answers_query(dummy_onionrouter):
     process.start()
     worker.close()
     try:
-        client.sendall(b"m@myself.net")
+        client.sendall(b"get m@example.com\n")
         assert client.recv(1024) == b"200 :\n"
     finally:
         client.close()

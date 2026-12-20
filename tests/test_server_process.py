@@ -37,7 +37,7 @@ def _wait_for_port(port):
 
 
 def _python_executable():
-    for candidate in ("/usr/bin/python3.13", "/usr/bin/python3", sys.executable):
+    for candidate in (sys.executable, "/usr/bin/python3.13", "/usr/bin/python3"):
         if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
             if os.path.basename(os.path.realpath(candidate)) != "cursor":
                 return candidate
