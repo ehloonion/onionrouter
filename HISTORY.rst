@@ -2,6 +2,12 @@
 History
 =======
 
+Unreleased
+----------
+
+* Fix a daemon crash on Python 3.14 by making connection worker arguments pickleable
+* Load the bundled config file without pkg_resources
+
 0.6.2 (2021-10-15)
 ------------------
 * Bump pip version in setup.py to >=19.2 due to CVE-2019-20916
