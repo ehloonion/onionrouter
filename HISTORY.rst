@@ -2,11 +2,17 @@
 History
 =======
 
-Unreleased
-----------
+0.7 (2026-12-19)
+----------------
 
+* Fix Postfix TCP map handling so a failed lookup cannot stall the next request
+* Load mapping files with yaml.safe_load
+* Return one-line TCP map replies
+* Return 400 when a DNS lookup times out or no nameserver answers
+* Reap connection children from a single-threaded fork loop
 * Fix a daemon crash on Python 3.14 by making connection worker arguments pickleable
 * Load the bundled config file without pkg_resources
+* Require Python 3.9 or newer
 
 0.6.2 (2021-10-15)
 ------------------

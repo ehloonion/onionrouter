@@ -1,15 +1,13 @@
+import configparser
 import os
-try:
-    import ConfigParser as configparser
-except ImportError:
-    import configparser
+
 from yaml import safe_load
+
+from onionrouter.custom_exceptions import ConfigIntegrityError, ConfigNotFoundError
 from onionrouter.olib import find_file, find_files_with_suffix
-from onionrouter.custom_exceptions import (ConfigIntegrityError,
-                                           ConfigNotFoundError)
 
 
-class ConfigIntegrityChecker(object):
+class ConfigIntegrityChecker:
     def __init__(self, ref_config, other_config):
         self._ref_reader = config_reader(ref_config)
         self._oth_reader = config_reader(other_config)
@@ -33,9 +31,8 @@ class ConfigIntegrityChecker(object):
             self._verify_options()
         except RuntimeError:
             raise ConfigIntegrityError(
-                "{loc} does not match the reference config file {ref}\n"
-                "Is your local config up to date?".format(
-                    loc=self.other_config, ref=self.ref_config))
+                f"{self.other_config} does not match the reference config file {self.ref_config}\n"
+                "Is your local config up to date?")
 
 
 def config_reader(conf_path):
@@ -56,10 +53,10 @@ def get_conffile(conf_path, prefix='', suffix=".ini"):
     if os.path.isfile(conf_path):
         return conf_path
 
-    found_file = find_file(conf_path, "{0}{1}".format(prefix, suffix))
+    found_file = find_file(conf_path, f"{prefix}{suffix}")
     if not found_file:
-        raise ConfigNotFoundError('No configuration file found in {0}'
-                                  .format(conf_path))
+        raise ConfigNotFoundError(f'No configuration file found in {conf_path}'
+                                  )
     return found_file
 
 
@@ -79,7 +76,7 @@ def yaml_loader(yaml_path):
         all_files = [yaml_path]
 
     for filename in all_files:
-        with open(filename, 'r') as yaml_file:
+        with open(filename) as yaml_file:
             yield yaml_file
 
 
@@ -89,7 +86,9 @@ def load_yamls(yaml_path):
     :param yaml_path: path pointing to a yaml file or a dir with yaml files
     :rtype: dict
     """
-    yaml_mapping = dict()
+    yaml_mapping = {}
     for f in yaml_loader(yaml_path):
-        yaml_mapping.update(safe_load(f))
+        content = safe_load(f)
+        if content and isinstance(content, dict):
+            yaml_mapping.update(content)
     return yaml_mapping
