@@ -12,7 +12,9 @@ History
 * Reap connection children from a single-threaded fork loop
 * Fix a daemon crash on Python 3.14 by making connection worker arguments pickleable
 * Load the bundled config file without pkg_resources
-* Require Python 3.9 or newer
+* Require Python 3.11 or newer
+* Bump dnspython, cryptography, pip, pytest, and PyYAML for current security fixes
+* Bump watchdog so development installs work on supported Python versions
 
 0.6.2 (2021-10-15)
 ------------------

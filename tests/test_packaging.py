@@ -2,7 +2,7 @@ import ast
 from pathlib import Path
 
 
-def test_setup_requires_python_39_or_newer():
+def test_setup_requires_python_311_or_newer():
     setup_py = Path(__file__).resolve().parents[1] / "setup.py"
     module = ast.parse(setup_py.read_text(encoding="utf-8"))
     requires = None
@@ -18,8 +18,9 @@ def test_setup_requires_python_39_or_newer():
                 requires = ast.literal_eval(keyword.value)
             if keyword.arg == "classifiers":
                 classifiers = ast.literal_eval(keyword.value)
-    assert requires == ">=3.9"
+    assert requires == ">=3.11"
     assert classifiers is not None
-    assert "Programming Language :: Python :: 3.6" not in classifiers
-    assert "Programming Language :: Python :: 3.9" in classifiers
+    assert "Programming Language :: Python :: 3.9" not in classifiers
+    assert "Programming Language :: Python :: 3.10" not in classifiers
+    assert "Programming Language :: Python :: 3.11" in classifiers
     assert "Programming Language :: Python :: 3.13" in classifiers
