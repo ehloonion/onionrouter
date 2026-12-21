@@ -1,15 +1,12 @@
-#!/usr/bin/env python
-from __future__ import print_function
 import argparse
+import importlib.resources
+import sys
 from collections import namedtuple
 from functools import partial
-import os
-import sys
-from socket import error as socket_error
-from onionrouter.lookups import OnionServiceLookup
-from onionrouter import (config_handlers, custom_exceptions as exc,
-                         msockets, olib, routers)
 
+from onionrouter import config_handlers, msockets, olib, routers
+from onionrouter import custom_exceptions as exc
+from onionrouter.lookups import OnionServiceLookup
 
 default_config_path = "/etc/onionrouter/"
 default_mappings_path = "/etc/onionrouter/mappings"
@@ -19,10 +16,15 @@ default_mappings_path = "/etc/onionrouter/mappings"
 Rerouters = namedtuple('Rerouters', ('lazy', 'onion'))
 
 
-class OnionRouter(object):
-    ref_config = (olib.find_file("/etc/onionrouter/", "onionrouter.ini")
-                  or os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                  "configs", "onionrouter.ini"))
+def get_default_ref_config():
+    file_in_etc = olib.find_file("/etc/onionrouter/", "onionrouter.ini")
+    if file_in_etc:
+        return file_in_etc
+    return str(importlib.resources.files("onionrouter").joinpath("configs/onionrouter.ini"))
+
+
+class OnionRouter:
+    ref_config = get_default_ref_config()
 
     def __init__(self, config_path, map_path=""):
         self.config_file = config_handlers.get_conffile(config_path,
@@ -55,9 +57,9 @@ class OnionRouter(object):
 
     def reroute(self, domain):
         if domain.upper() in self.myname:
-            return tuple(["200 :"])
+            return ("200 :",)
         elif domain.upper() in self.ignored_domains:
-            return tuple(["500 Domain is in ignore list"])
+            return ("500 Domain is in ignore list",)
         else:
             return (self.rerouters.lazy.reroute(domain)
                     or self.rerouters.onion.reroute(domain))
@@ -72,7 +74,7 @@ class OnionRouter(object):
         return routing[0] if routing else "500 Not found"
 
 
-class OnionRouterRunner(object):
+class OnionRouterRunner:
 
     @staticmethod
     def add_arguments():
@@ -118,8 +120,8 @@ class OnionRouterRunner(object):
 
     @staticmethod
     def reroute_debugger(question, answer):
-        print("[Q]: {q}\n"
-              "[A]: {a}".format(q=question, a=answer))
+        print(f"[Q]: {question}\n"
+              f"[A]: {answer}")
 
     @staticmethod
     def craft_resolver(callback):
@@ -153,7 +155,7 @@ class OnionRouterRunner(object):
 def main():
     try:
         OnionRouterRunner().main()
-    except (exc.ConfigError, socket_error, RuntimeWarning) as err:
+    except (OSError, exc.ConfigError, RuntimeWarning) as err:
         print(err)
         sys.exit(1)
     except KeyboardInterrupt:

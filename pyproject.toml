@@ -1,0 +1,16 @@
+[lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "UP",
+    "C4",
+    "PIE",
+    "BLE",
+    "S",
+]
+
+[lint.per-file-ignores]
+# Server loop and handler need to catch Exception to prevent daemon crashes
+"onionrouter/msockets.py" = ["BLE001"]

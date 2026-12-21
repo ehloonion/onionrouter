@@ -1,12 +1,9 @@
-from __future__ import unicode_literals
-import pytest
+import configparser
 import io
-try:
-    import configparser
-except ImportError:
-    import ConfigParser as configparser
-from onionrouter import rerouter, config_handlers
 
+import pytest
+
+from onionrouter import config_handlers, rerouter
 
 config = """
 [RESOLVER]
@@ -15,7 +12,7 @@ resolver_port: 53
 tcp: True
 
 [DOMAIN]
-hostname: myself.net, myself2.net
+hostname: example.com, example.net
 
 [DNS]
 srv_record: _onion-mx._tcp.
@@ -24,7 +21,7 @@ srv_record: _onion-mx._tcp.
 onion_transport: smtptor
 
 [IGNORED]
-domains: ignore.me, ignore2.me
+domains: ignored.example.com, ignored2.example.com
 """
 
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 from setuptools import setup
 
@@ -10,27 +9,27 @@ with open('HISTORY.rst') as history_file:
     history = history_file.read()
 
 requirements = [
-    "dnspython>=2.0.0,<3.0.0",
-    "PyYAML>=4.2b1",
+    "dnspython>=2.9.2,<3.0.0",
+    "PyYAML>=6.0.5",
 ]
 
 test_requirements = [
-    "pip>=19.2",
+    "pip>=26.2.0",
     "bumpversion==0.5.3",
     "wheel==0.38.1",
-    "watchdog==0.8.3",
+    "watchdog==7.1.1",
     "flake8==2.6.0",
     "tox==2.3.1",
     "coverage==4.1",
     "Sphinx==1.4.8",
-    "cryptography==41.0.3",
-    "PyYAML==6.0",
-    "pytest==2.9.2"
+    "cryptography==51.0.1",
+    "PyYAML==6.0.5",
+    "pytest==9.2.0"
 ]
 
 setup(
     name='onionrouter',
-    version='0.6.2',
+    version='0.7',
     description="Python Onion Routed Mail Deliveries",
     long_description=readme,
     author="Ehlo Onion",
@@ -47,20 +46,17 @@ setup(
     license="GNU General Public License v3",
     zip_safe=False,
     keywords='onionrouter',
-    python_requires='>=3.6',
+    python_requires='>=3.11',
     classifiers=[
         'Development Status :: 4 - Beta',
         'Intended Audience :: Developers',
         'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
         'Natural Language :: English',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.6',
-        'Programming Language :: Python :: 3.7',
-        'Programming Language :: Python :: 3.8',
-        'Programming Language :: Python :: 3.9',
-        'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
     ],
     test_suite='tests',
     tests_require=test_requirements
