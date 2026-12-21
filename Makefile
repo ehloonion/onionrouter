@@ -47,8 +47,8 @@ clean-test: ## remove test and coverage artifacts
 	rm -f .coverage
 	rm -fr htmlcov/
 
-lint: ## check style with flake8
-	flake8 onionrouter tests
+lint: ## check style with ruff
+	ruff check onionrouter tests
 
 test: ## run tests quickly with the default Python
 	py.test

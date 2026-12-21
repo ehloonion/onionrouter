@@ -2,7 +2,11 @@
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
-[lint]
+[tool.ruff]
+target-version = "py311"
+exclude = ["docs"]
+
+[tool.ruff.lint]
 select = [
     "E",
     "F",
@@ -15,6 +19,8 @@ select = [
     "S",
 ]
 
-[lint.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 # Server loop and handler need to catch Exception to prevent daemon crashes
 "onionrouter/msockets.py" = ["BLE001"]
+# Tests use asserts and run test-authored subprocess servers
+"tests/*" = ["S101", "S603"]

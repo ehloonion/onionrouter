@@ -5,7 +5,6 @@ import subprocess
 import sys
 import time
 
-
 SERVER_CODE = """
 import sys
 from onionrouter import msockets
@@ -200,7 +199,7 @@ msockets.daemonize_server(Rerouter(), "127.0.0.1", int(sys.argv[1]))
         client.sendall(b"get user@example.com\n")
         try:
             reply = client.makefile("r", encoding="utf-8").readline()
-        except socket.timeout:
+        except TimeoutError:
             raise AssertionError("client waited after worker start failed")
         assert reply == "" or reply.startswith("400 ")
     finally:

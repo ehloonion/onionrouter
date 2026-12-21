@@ -2,7 +2,7 @@ pip==26.3.1
 bumpversion==0.6.0
 wheel==0.38.1
 watchdog==7.1.1
-flake8==3.8.4
+ruff==0.17.8
 tox==3.20.1
 coverage==5.3
 Sphinx==3.2.1

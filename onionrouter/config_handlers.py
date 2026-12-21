@@ -31,7 +31,8 @@ class ConfigIntegrityChecker:
             self._verify_options()
         except RuntimeError:
             raise ConfigIntegrityError(
-                f"{self.other_config} does not match the reference config file {self.ref_config}\n"
+                f"{self.other_config} does not match the reference "
+                f"config file {self.ref_config}\n"
                 "Is your local config up to date?")
 
 
