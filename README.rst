@@ -5,8 +5,8 @@ OnionRouter
 .. image:: https://img.shields.io/pypi/v/onionrouter.svg
         :target: https://pypi.python.org/pypi/onionrouter
 
-.. image:: https://img.shields.io/travis/ehloonion/onionrouter.svg
-        :target: https://travis-ci.org/ehloonion/onionrouter
+.. image:: https://github.com/ehloonion/onionrouter/actions/workflows/tests.yml/badge.svg
+        :target: https://github.com/ehloonion/onionrouter/actions/workflows/tests.yml
 
 .. image:: https://readthedocs.org/projects/onionrouter/badge/?version=latest
         :target: https://onionrouter.readthedocs.io/en/latest/?badge=latest
