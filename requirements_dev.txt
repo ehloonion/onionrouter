@@ -8,3 +8,5 @@ coverage==5.3
 Sphinx==3.2.1
 cryptography==51.0.1
 pytest==9.2.0
+build==1.6.1
+twine==7.0.0
