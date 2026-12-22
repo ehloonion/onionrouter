@@ -20,7 +20,8 @@ def get_default_ref_config():
     file_in_etc = olib.find_file("/etc/onionrouter/", "onionrouter.ini")
     if file_in_etc:
         return file_in_etc
-    return str(importlib.resources.files("onionrouter").joinpath("configs/onionrouter.ini"))
+    return str(importlib.resources.files("onionrouter").joinpath(
+        "configs/onionrouter.ini"))
 
 
 class OnionRouter:

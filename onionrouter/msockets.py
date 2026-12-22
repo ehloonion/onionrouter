@@ -124,7 +124,8 @@ def daemonize_server(rerouter, host, port, resolver=resolve):
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind((host, port))
-    # Postfix can open multiple concurrent connections across daemons; use a generous backlog
+    # Postfix can open multiple concurrent connections across daemons;
+    # use a generous backlog
     sock.listen(128)
     atexit.register(close_socket, sock=sock)
     while True:

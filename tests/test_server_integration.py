@@ -9,7 +9,6 @@ from tests.test_server_process import (
     _wait_for_port,
 )
 
-
 SERVER_CODE = """
 import sys
 from onionrouter import msockets
